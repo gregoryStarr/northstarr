@@ -6,8 +6,8 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title></title>
-        <meta name="description" content="">
+        <title>NorthStar Analytics Dashboard</title>
+        <meta name="description" content="NorthStar Analytics: funnels, cohorts, and retention centered on a core North Star metric.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
@@ -15,18 +15,73 @@
         <link rel="stylesheet" href="css/normalize.css">
         <link rel="stylesheet" href="css/main.css">
         <script src="js/vendor/modernizr-2.6.2.min.js"></script>
-        <style>
-            .displayer{
-                background: #000 url("./img/northstar.png") no-repeat;
-                background-size: contain;
-
-                width:100%;
-                height: 2000px;
-            }
-            
-        </style>
     </head>
     <body>
-      <div class="displayer"></div>
+      <header class="ns-header">
+        <div class="ns-brand">NorthStar</div>
+        <div class="ns-controls">
+          <label for="period-select">Period</label>
+          <select id="period-select" aria-label="Select period">
+            <option value="7">Last 7 days</option>
+            <option value="28" selected>Last 28 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="ns-container">
+        <section class="ns-hero">
+          <div class="ns-metric-card">
+            <h1 class="ns-title">North Star Metric</h1>
+            <div class="ns-metric-row">
+              <div class="ns-metric-value" id="ns-metric-value">—</div>
+              <div class="ns-metric-delta" id="ns-metric-delta">—</div>
+            </div>
+            <div class="ns-metric-sub" id="ns-metric-sub">Activated Users (selected period)</div>
+            <svg id="ns-sparkline" class="ns-sparkline" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="North Star trend sparkline"></svg>
+          </div>
+          <div class="ns-kpis">
+            <div class="ns-kpi-card">
+              <div class="ns-kpi-label">Overall Conversion</div>
+              <div class="ns-kpi-value" id="kpi-conversion">—</div>
+            </div>
+            <div class="ns-kpi-card">
+              <div class="ns-kpi-label">Week 4 Retention</div>
+              <div class="ns-kpi-value" id="kpi-retention">—</div>
+            </div>
+            <div class="ns-kpi-card">
+              <div class="ns-kpi-label">Monthly Active Users</div>
+              <div class="ns-kpi-value" id="kpi-mau">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ns-panel">
+          <div class="ns-panel-header">
+            <h2>Funnel</h2>
+            <div class="ns-panel-sub">From Visit → Signup → Onboarded → Activated → Retained (W4)</div>
+          </div>
+          <div id="funnel-chart" class="ns-funnel" role="img" aria-label="Funnel visualization"></div>
+        </section>
+
+        <section class="ns-panel">
+          <div class="ns-panel-header">
+            <h2>Cohort Retention</h2>
+            <div class="ns-panel-sub">Weekly cohorts by signup date. Cell shows retention rate for week N.</div>
+          </div>
+          <div id="cohort-table-container" class="ns-cohort-wrapper"></div>
+        </section>
+
+        <section class="ns-panel">
+          <div class="ns-panel-header">
+            <h2>Retention Curve</h2>
+            <div class="ns-panel-sub">Average user retention per week across cohorts.</div>
+          </div>
+          <svg id="retention-chart" class="ns-chart" viewBox="0 0 720 280" preserveAspectRatio="none" role="img" aria-label="Retention line chart"></svg>
+        </section>
+      </main>
+
+      <script src="js/plugins.js"></script>
+      <script src="js/dashboard.js"></script>
     </body>
 </html>
