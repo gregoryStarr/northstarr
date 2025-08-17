@@ -97,21 +97,218 @@ textarea {
    Author's custom styles
    ========================================================================== */
 
+/* NorthStar Analytics Dashboard */
+.ns-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
 
+.ns-brand {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
 
+.ns-controls label {
+    margin-right: 8px;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
 
+.ns-controls select {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+}
 
+.ns-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
 
+.ns-hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
 
+.ns-metric-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 16px;
+}
 
+.ns-title {
+    margin: 0 0 8px 0;
+}
 
+.ns-metric-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
 
+.ns-metric-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
 
+.ns-metric-delta {
+    font-size: 1rem;
+    color: #059669;
+}
 
+.ns-metric-sub {
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
 
+.ns-sparkline {
+    width: 100%;
+    height: 60px;
+    margin-top: 8px;
+}
 
+.ns-kpis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
 
+.ns-kpi-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 16px;
+}
 
+.ns-kpi-label {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.ns-kpi-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.ns-panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.ns-panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.ns-panel-sub {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* Funnel */
+.ns-funnel {
+    display: grid;
+    gap: 10px;
+}
+
+.ns-funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ns-funnel-bar {
+    height: 22px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #60a5fa, #2563eb);
+}
+
+.ns-funnel-label {
+    min-width: 140px;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+.ns-funnel-value {
+    min-width: 90px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #111827;
+}
+
+.ns-funnel-rate {
+    min-width: 60px;
+    text-align: right;
+    color: #6b7280;
+}
+
+/* Cohort table */
+.ns-cohort-wrapper {
+    overflow-x: auto;
+}
+
+.ns-cohort-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+}
+
+.ns-cohort-table th,
+.ns-cohort-table td {
+    padding: 8px 10px;
+    border: 1px solid #e5e7eb;
+    text-align: right;
+}
+
+.ns-cohort-table th {
+    background: #f9fafb;
+    text-align: center;
+}
+
+.ns-cohort-cell {
+    text-align: right;
+}
+
+.ns-cohort-label {
+    text-align: left !important;
+    white-space: nowrap;
+}
+
+/* Retention chart */
+.ns-chart {
+    width: 100%;
+    height: 280px;
+}
+
+/* Utilities */
+.ns-muted {
+    color: #6b7280;
+}
+
+@media (max-width: 900px) {
+    .ns-hero {
+        grid-template-columns: 1fr;
+    }
+}
 
 /* ==========================================================================
    Helper classes
